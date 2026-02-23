@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BE MY EYES</title>`
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <img src="logo (2).png" alt="project logo" width="200">
+        <h1 id="projectName">BE MY EYES</h1>
+        <p id="description">Welcome to BE MY EYES, a train booking system designed for visually impaired users. 
+        This platform supports screen readers and voice commands, allowing users to book tickets independently. 
+        Use the microphone button to book a ticket with your voice.</p>
+        <button id="bookTicket">Book Ticket</button>
+    </div>
+    <script>
+        // Speech synthesis function to read content aloud
+        function speakText(text) {
+            const speech = new SpeechSynthesisUtterance(text);
+            speech.lang = 'en-US';
+            speech.rate = 1;
+            speech.pitch = 1;
+            window.speechSynthesis.speak(speech);
+        }
+
+        // Read page content when loaded
+        window.onload = function() {
+            let content = document.getElementById('description').textContent;
+            speakText(content);
+        };
+
+        // Voice command for booking
+        function startVoiceRecognition() {
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = 'en-US';
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript.toLowerCase();
+                if (transcript.includes("book ticket")) {
+                    window.location.href = 'login.html';
+                } else {
+                    speakText("Say 'Book Ticket' to proceed");
+                }
+            };
+        }
+
+        document.getElementById("bookTicket").addEventListener("click", startVoiceRecognition);
+    </script>
+</body>
+</html>

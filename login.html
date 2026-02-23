@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Train Ticket Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 id="loginHeader">Login</h1>
+        <p id="loginMessage">Please enter your email or phone number and password or OTP.</p>
+        
+        <label for="email">Email or Phone:</label>
+        <input type="text" id="email" onfocus="speakText('Enter your email or phone number')">
+        <button onclick="startListening('email')">🎤</button>
+
+        <label for="password">Password or OTP:</label>
+        <input type="password" id="password" onfocus="speakText('Enter your password or OTP')">
+        <button onclick="startListening('password')">🎤</button>
+
+        <button onclick="login()">Login</button>
+    </div>
+
+    <script>
+        function speakText(text) {
+            const speech = new SpeechSynthesisUtterance(text);
+            speech.lang = 'en-US';
+            speech.rate = 1;
+            speech.pitch = 1;
+            window.speechSynthesis.speak(speech);
+        }
+
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.continuous = false;
+        recognition.lang = 'en-US';
+
+        function startListening(inputId) {
+            recognition.start();
+            recognition.onresult = (event) => {
+                document.getElementById(inputId).value = event.results[0][0].transcript;
+                speakText(`You entered: ${event.results[0][0].transcript}`);
+            };
+        }
+
+        function login() {
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            
+            if (!email || !password) {
+                speakText("Please fill in all details before logging in.");
+                return;
+            }
+            
+            speakText("Logging in, please wait.");
+            setTimeout(() => {
+                window.location.href = "booking.html";
+            }, 2000);
+        }
+
+        window.onload = function() {
+            let fullMessage = `${document.getElementById("loginHeader").textContent}. ` +
+                              `${document.getElementById("loginMessage").textContent}.`;
+            speakText(fullMessage);
+        };
+    </script>
+</body>
+</html>

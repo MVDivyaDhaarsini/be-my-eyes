@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking - Train Ticket Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 id="bookingHeader">Book Your Ticket</h1>
+        <p id="bookingDescription">Please provide your details for booking. Speak aloud to enter details.</p>
+        
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter Your Name">
+        
+        <label for="origin">Origin:</label>
+        <input type="text" id="origin" placeholder="Enter Origin">
+        
+        <label for="destination">Destination:</label>
+        <input type="text" id="destination" placeholder="Enter Destination">
+        
+        <label for="date">Travel Date:</label>
+        <input type="text" id="date" placeholder="Say Your Travel Date">
+        
+        <button onclick="submitBooking()">Submit</button>
+    </div>
+    
+    <script>
+        function speakText(text) {
+            const speech = new SpeechSynthesisUtterance(text);
+            speech.lang = 'en-US';
+            speech.rate = 1;
+            speech.pitch = 1;
+            window.speechSynthesis.speak(speech);
+        }
+
+        window.onload = function() {
+            let content = document.getElementById('bookingDescription').textContent;
+            speakText(content);
+        };
+
+        function startVoiceRecognition(fieldId) {
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = 'en-US';
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById(fieldId).value = transcript;
+                speakText(`You entered ${transcript}`);
+            };
+        }
+
+        document.getElementById("name").addEventListener("click", function() {
+            startVoiceRecognition("name");
+        });
+        document.getElementById("origin").addEventListener("click", function() {
+            startVoiceRecognition("origin");
+        });
+        document.getElementById("destination").addEventListener("click", function() {
+            startVoiceRecognition("destination");
+        });
+        document.getElementById("date").addEventListener("click", function() {
+            startVoiceRecognition("date");
+        });
+        
+        function submitBooking() {
+            speakText("Your details are submitted. Redirecting to confirmation page.");
+            setTimeout(() => {
+                window.location.href = 'confirmation.html';
+            }, 3000);
+        }
+
+        document.getElementById("submitBooking").addEventListener("click", submitBooking);
+    </script>
+</body>
+</html>

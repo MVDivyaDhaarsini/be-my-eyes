@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation - Train Ticket Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Booking Confirmation</h1>
+        <p id="message">Your ticket has been booked successfully.🎉Happy Journey🎉.</p>
+        <p><strong>Passenger Name:</strong> <span id="passenger">Divya</span></p>
+        <p><strong>Origin:</strong> <span id="origin">Chennai</span></p>
+        <p><strong>Destination:</strong> <span id="destination">Katpadi junction</span></p>
+        <p><strong>Travel Date:</strong> <span id="travelDate">11/4/2025</span></p>
+    </div>
+
+    <script>
+        // Retrieve stored values from localStorage
+        let passenger = localStorage.getItem("passenger") || "Divya";
+        let origin = localStorage.getItem("origin") || "Chennai";
+        let destination = localStorage.getItem("destination") || "Katpadi junction";
+        let travelDate = localStorage.getItem("travelDate") || "11/4/2025";
+
+        // Display the values on the page
+        document.getElementById("passenger").textContent = passenger;
+        document.getElementById("origin").textContent = origin;
+        document.getElementById("destination").textContent = destination;
+        document.getElementById("travelDate").textContent = travelDate;
+
+        // Speak the confirmation message
+        let message = `Your ticket is booked successfully. Passenger: ${passenger}, Origin: ${origin}, Destination: ${destination}, Travel Date: ${travelDate}`;
+        speakText(message);
+
+        // Function to read text aloud
+        function speakText(text) {
+            let speech = new SpeechSynthesisUtterance(text);
+            speech.lang = 'en-US';
+            speech.rate = 1;
+            speech.pitch = 1;
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+</body>
+</html>
